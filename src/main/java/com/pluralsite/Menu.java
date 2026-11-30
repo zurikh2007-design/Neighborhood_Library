@@ -4,8 +4,9 @@ import java.util.Scanner;
 public class Menu {
 
     public static void main(String[] args) {
-        String input;
-        String input1;
+        String input = "";
+        String inputYN = "";
+        String name;
         Scanner scanner = new Scanner(System.in);
 
         Books[] books = {
@@ -31,30 +32,98 @@ public class Menu {
                 new Books(1020, "978-0134685992", "Building Java Applications", false)
         };
 
-        System.out.println("Show Available Books (a)");
-        System.out.println("Show Checked Out Books (c)");
-        System.out.println("Exit (e)");
-        System.out.println();
-        System.out.print("Option: ");
-        input = scanner.nextLine();
+        // _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
-        switch (input) {
-            case "a" -> {
-                for (int i = 0; i < books.length; i++) {
-                    if(books[i].isCheckedOut == false){
-                        System.out.println();
-                        System.out.println(books[i].getId());
-                        System.out.println(books[i].getIsbn());
-                        System.out.println(books[i].getTitle());
-                        System.out.println();
+        do {
+            System.out.println();
+            System.out.println("Show Available Books (a)");
+            System.out.println("Show Checked Out Books (c)");
+            System.out.println("Exit (e)");
+            System.out.println();
+            System.out.print("Option: ");
+            input = scanner.nextLine();
+
+            switch (input) {
+                case "a" -> {
+                    for (Books book : books) {
+                        if (!book.isCheckedOut) {
+                            System.out.println();
+                            System.out.println(book.getId());
+                            System.out.println(book.getIsbn());
+                            System.out.println(book.getTitle());
+                            System.out.println();
+                        }
+                    }
+
+                    System.out.println("Check Out? y/n: ");
+                    inputYN = scanner.nextLine();
+
+                    switch (inputYN) {
+                        case "y" -> {
+                            int option;
+                            System.out.print("What's your name?: ");
+                            name = scanner.nextLine();
+                            System.out.print("What book would you like? (1 - 20): ");
+                            option = scanner.nextInt();
+                            scanner.nextLine();
+                            System.out.println();
+                            option -= 1;
+
+                            books[option].checkOut(name);
+
+                        }
+                        case "n" -> {
+                            continue;
+                        }
                     }
                 }
 
-                System.out.println("Check Out? y/n: ");
-                input = scanner.nextLine();
+
+                case "c" -> {
+                    for (Books book : books) {
+                        if (book.isCheckedOut) {
+                            System.out.println();
+                            System.out.println(book.getCheckedOutTo());
+                            System.out.println(book.getId());
+                            System.out.println(book.getIsbn());
+                            System.out.println(book.getTitle());
+                            System.out.println();
+                        }
+                    }
+
+                    System.out.print("Would you like to check in? (y/n): ");
+                    String option1 = scanner.nextLine();
+
+                    switch (option1) {
+                        case "y" -> {
+                            System.out.print("Enter the Book ID: ");
+                            int bookId = scanner.nextInt();
+                            scanner.nextLine();
+
+                            boolean found = false;
+
+                            for (Books book : books) {
+                                if (book.getId() == bookId && book.isCheckedOut) {
+                                    book.checkin();
+                                    System.out.println("Book successfully checked in!");
+                                    found = true;
+                                    break;
+
+                                }
+
+                            }
+
+
+                        }
+
+                        // _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
+
+                    }
+                }
             }
+        } while (!"e".equals(input)) ; // Keep looping until the user picks the Exit option
 
-
-        }
+        scanner.close();
     }
 }
+

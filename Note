@@ -1,0 +1,32 @@
+
+
+
+
+
+ switch (option1) {
+        case "y" -> {
+            System.out.print("Enter the Book ID: ");
+            int bookId = scanner.nextInt();
+            scanner.nextLine();
+
+            boolean found = false;
+
+            for (Books book : books) {
+                if (book.getId() == bookId && book.isCheckedOut) {
+                    book.checkIn();
+                    System.out.println("Book successfully checked in!");
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Book not found or already checked in.");
+            }
+        }
+
+        case "n" -> System.out.println("Returning to main menu.");
+
+        default -> System.out.println("Invalid selection.");
+    }
+}

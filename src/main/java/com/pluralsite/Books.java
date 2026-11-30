@@ -15,6 +15,10 @@ public class Books {
 
     }
 
+    public String getCheckedOutTo() {
+        return checkedOutTo;
+    }
+
     public boolean isCheckedOut() {
         return isCheckedOut;
     }
@@ -32,14 +36,16 @@ public class Books {
     }
 
     void checkOut(String name){
+        System.out.println("Method was used!");
         checkedOutTo = name;
         isCheckedOut = true;
     }
 
 
-    void checkin(){
+    public void checkin(){
         checkedOutTo = "";
         isCheckedOut = false;
     }
+
 
 }
